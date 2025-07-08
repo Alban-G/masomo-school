@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do list</title>
+</head>
+
+<body>
+    <h1>Task List</h1>
+
+    <form id="taskForm" onsubmit="addTask(event)">
+        <input type="text" id="taskInput" placeholder="Enter a task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <div id="feedback"></div>
+
+    <script>
+        addTask = (e) => {
+            e.preventDefault();
+
+            const taskInput = document.getElementById('taskInput');
+            const taskList = document.getElementById('taskList');
+            const feedback = document.getElementById('feedback');
+
+            const value = taskInput.value.trim();
+            if (value === '') return;
+
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.textContent = value;
+
+            const doneBtn = document.createElement('button');
+            doneBtn.textContent = 'Mark as Done';
+            doneBtn.onclick = () => {
+                span.style.color = 'green';
+                feedback.textContent = `task "${value}" marked as done`;
+            };
+
+            li.appendChild(span);
+            li.appendChild(document.createTextNode(' '));
+            li.appendChild(doneBtn);
+
+            li.onclick = () => {
+                span.style.color = 'red';
+                doneBtn.disabled = true;
+                feedback.textContent = `task "${value}" canceled`;
+            };
+            li.ondblclick = () => {
+                taskList.removeChild(li)
+                feedback.textContent = `task "${value}" deleted`;
+            }
+
+            taskList.appendChild(li);
+            feedback.textContent = `task "${value}" added`;
+            taskInput.value = '';
+        }
+    </script>
+</body>
+
+</html>

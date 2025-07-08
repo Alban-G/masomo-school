@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Event Handling -->
+    <h1 id="mainTitle">Hover or Click Me</h1> 
+    <p id="feedback"></p>
+
+    <form onsubmit="formSubmit(event)">
+        <input type="email" placeholder="Enter email address" required>
+        <input type="submit" value="Send Form">
+    </form>
+    <br>
+    <select name="" id="dropdown" onchange="handleChange()">
+        <option value="">Select a fruit</option>
+        <option value="apple">Apple</option>
+        <option value="banana">banana</option>
+        <option value="mango">mango</option>
+    </select>
+
+    <!-- script -->
+    <script>
+        // we declare variables globally
+        let mainTitle = document.getElementById("mainTitle")
+        let feedback = document.getElementById("feedback")
+
+        mainTitle.onclick = () => {
+            // when styling we use .style.property = "Value"
+            mainTitle.style.color = "blue"
+            mainTitle.innerText = "Title has been altered"
+            feedback.style.color = "red"
+        }
+        mainTitle.onmouseover = () => {
+            mainTitle.style.color = "red"
+            feedback.innerText = "the mouse is over the title"
+            feedback.style.color = "red"
+        }
+        mainTitle.onmouseleave = () => {
+            mainTitle.style.color = "black"
+            feedback.innerText = ""
+            mainTitle.innerText = "Hover or Click Me"
+        }
+
+        const formSubmit = (event) => {
+            event.preventDefault()
+            feedback.innerHTML = "<h1 style = 'color:green'> The Form Has been submitted</h1>"
+        }
+
+        const handleChange = () => {
+            let selected = document.getElementById("dropdown").value
+            feedback.innerText = "You selected a " + selected
+        }
+    </script> 
+</body>
+</html>

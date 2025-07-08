@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="title" onclick="changeTitle()">Hello World</h1>
+    <h2 id="title2">Change the element</h2>
+    <button onclick="changeElement()">click Me</button>
+
+    <h4 id="extract" onclick="getContent()">extracting content from elements</h4>
+
+    <input type="email" name="" id="myInput" value="mern@gmail.com">
+    <button onclick="getInput()">extract input value</button>
+    <script>
+        const changeTitle = () => {
+            // we target element using its id.
+            // we use getElementById syntax
+            let element = document.getElementById("title")
+            element.innerText = "You clicked the title"
+            getElementContent()
+        }
+        // we use innerHTML to change the whole element
+        const changeElement = () => {
+            let element2 = document.getElementById("title2")
+            element2.innerHTML = "<span style = 'color:blue'> The element has been changed to span </span>"
+        }
+
+        // extracting content from an element
+        const getElementContent = () => {
+            let titleContent = document.getElementById("title")
+            let actualContent = titleContent.innerText
+            console.log(actualContent)
+        }
+        const getContent = () => {
+            let contenta = document.getElementById("extract")
+            let display = contenta.innerText
+            console.log(display)
+        }
+        const getInput = () => {
+            let input = document.getElementById("myInput")
+            let value = input.value
+            console.log("The input value is: " + value)
+        }
+    </script>
+</body>
+</html>
